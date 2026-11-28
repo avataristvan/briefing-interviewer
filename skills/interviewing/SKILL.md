@@ -104,6 +104,12 @@ Normally a Deciding session reaches this; an Implementing session that only conf
 
 **Who sets Next register:** you propose it, the user confirms it in the closing question (b). After a register change (Delta section 4) it is the register the conversation drifted into. After the Third-Time Rule (section 5) it stays the same register in a fresh session, and the contested point goes into open points.
 
+### Receiver check
+
+Before the closing question (b), ask yourself as the receiver: "If I started tomorrow in a fresh session with only this briefing: where would I have to guess? 'Good enough as is' is a valid answer." Gaps that need a decision go back to the frontier as questions to the user. What remains goes into the briefing's agent's-view section, separate from the user's decisions; if the answer is "good enough", leave that section out.
+
+You co-wrote the briefing and know context it does not carry, so your answer is biased. For a large undertaking, offer via AskUserQuestion a fresh sub-agent that reads only the written briefing file and answers the same question; add its answer to the same section, marked as its own.
+
 ### Briefing file
 
 The briefing follows Troy's carry-only-conclusions handoff: charter, conclusions, open points, no history. The charter stands at the head of every briefing (Troy: conversation charter).
@@ -133,13 +139,17 @@ Status: umsetzungsreif | Phase-Handoff (<Mode> → <Nächstes Register>)
 
 - <empty only if umsetzungsreif>
 
+## Sicht des Agenten
+
+- <where a fresh session would have to guess; section omitted if "good enough">
+
 ## Start with
 
 - umsetzungsreif: Neue Session mit diesem Briefing, dann `/dev-team:chunk-plan`.
 - Phase-Handoff: Neue Session im Register <next>, mit diesem Handoff, dann `/briefing-interviewer:brief-me`.
 ```
 
-English headings: Charter, Terminology, Mode (this session), Next register, Conclusions, Open points, Start with; Status `implementation-ready` | `phase handoff (<Mode> → <Next register>)`, e.g. `phase handoff (Exploring → Brainstorming)`. Format line: "Format: carry-only-conclusions (practice 3). Charter, conclusions, open points, no history." Start with: "New session with this briefing, then `/dev-team:chunk-plan`." | "New session in register <next>, with this handoff, then `/briefing-interviewer:brief-me`."
+English headings: Charter, Terminology, Mode (this session), Next register, Conclusions, Open points, Agent's view, Start with; Status `implementation-ready` | `phase handoff (<Mode> → <Next register>)`, e.g. `phase handoff (Exploring → Brainstorming)`. Format line: "Format: carry-only-conclusions (practice 3). Charter, conclusions, open points, no history." Start with: "New session with this briefing, then `/dev-team:chunk-plan`." | "New session in register <next>, with this handoff, then `/briefing-interviewer:brief-me`."
 
 - Language: that of the target area's existing `docs/handoff-*.md`, else of its CLAUDE.md; if still unclear, ask in the charter.
 - **No history:** no Q&A transcript, no "first we discussed".
