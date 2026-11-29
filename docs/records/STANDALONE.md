@@ -1,0 +1,1 @@
+briefing-interviewer stands on its own: no links out of this area. Cross-project knowledge lives one level up in ai-architecture, which links down here (domain_repo_stands_alone_no_edges_into_sibling_projects_2026_11_29).
