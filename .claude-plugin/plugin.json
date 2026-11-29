@@ -1,6 +1,6 @@
 {
   "name": "briefing-interviewer",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Interviews you about a plan before anything gets built, following Chelsea Troy's four practices on top of Matt Pocock's grilling, and files a carry-only-conclusions briefing.",
   "author": {"name": "Istvan Lovas"},
   "homepage": "https://github.com/avataristvan/briefing-interviewer",

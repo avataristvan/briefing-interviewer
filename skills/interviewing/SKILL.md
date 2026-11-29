@@ -55,11 +55,11 @@ Before computing any frontier, establish the charter:
 
 Once settled, restate the charter in one block and have the user confirm it. On the first surprising answer, do not correct: ask "what did you understand by X?".
 
-**With ai-mem (optional):** once the charter is confirmed, if the agent type `fabrica:librarian` is available, spawn it once with the charter as the question and the target area path. Use its answer as facts, never as decisions. If it is not available, skip this silently; the interview works the same. Never write records.
+**With ai-mem (optional):** once the charter is confirmed, if the agent type `fabrica:librarian` is available, spawn it with the charter as the question and the target area path. Ask it again before the first questions on a new branch of the design tree that the charter call did not cover, with that branch as the question and the same path. Purpose: don't ask the user what is already decided; question its prerequisites instead ("record X decided Y; does that still hold here?"). Run it like the base's fact sub-agents: only the questions downstream of it wait, ask the rest of the frontier now. If the whole frontier depends on its answer, say so in one line and wait for it within the turn; never end the turn silently waiting. Its answers are facts, never decisions; a fact from it carries `[Subagent: librarian]` in the briefing. If it is not available, skip this silently; the interview works the same. Never write records.
 
 ### 3. Questions via AskUserQuestion
 
-Ask every question through the AskUserQuestion tool (a deliberate deviation from Pocock, who rejects the native question tool because it pushes towards multiple choice).
+Ask every question through the AskUserQuestion tool (a deliberate deviation from Pocock, who rejects the native question tool because it pushes towards multiple choice). One exception: the open question after a click round (below) is plain text.
 
 - One round = the whole frontier. Per call 1–4 questions with 2–4 options each; a frontier of more than 4 questions goes over several calls within the same round.
 - Questions that depend on each other never go into the same round.
@@ -72,7 +72,7 @@ Per register (the charter's Mode):
 - **Brainstorming:** ask for options and collect them; do not evaluate. No "(Recommended)". Options may be of the kind "Add another option" / "Enough for now".
 - **Implementing:** the interview only confirms the charter and the briefing.
 
-Flattening risk (Pocock's objection): if a whole round came back as pure option clicks, ask one open question in the user's own words ("why this one?") before the next round. Pocock's passivity signal ("agreed" 40 times) is a reason to stop and check.
+Flattening risk (Pocock's objection, and his passivity signal of "agreed" 40 times): a **click round** is a round in which every answer is option 1. After a click round, stop before the next round and ask one open question as plain text, not through AskUserQuestion: is that agreement, and why this one? Then end the turn and wait for the answer in the user's own words.
 
 ### 4. Register change (Troy: one conversation, one domain)
 
@@ -104,9 +104,11 @@ Normally a Deciding session reaches this; an Implementing session that only conf
 
 **Who sets Next register:** you propose it, the user confirms it in the closing question (b). After a register change (Delta section 4) it is the register the conversation drifted into. After the Third-Time Rule (section 5) it stays the same register in a fresh session, and the contested point goes into open points.
 
+**Abort path:** if the user answers mid-round with a free chat message instead of the round, or declines a round in a way that sounds like ending the interview, go straight to a phase handoff. Next register = the same register, the open frontier becomes open points, provenance marks stay. No closing question, no receiver check, no glossary offer; write the briefing, show its path and list record candidates as usual.
+
 ### Receiver check
 
-Before the closing question (b), ask yourself as the receiver: "If I started tomorrow in a fresh session with only this briefing: where would I have to guess? 'Good enough as is' is a valid answer." Gaps that need a decision go back to the frontier as questions to the user. What remains goes into the briefing's agent's-view section, separate from the user's decisions; if the answer is "good enough", leave that section out.
+Before the closing question (b), and not on the abort path, ask yourself as the receiver: "If I started tomorrow in a fresh session with only this briefing: where would I have to guess? 'Good enough as is' is a valid answer." Gaps that need a decision go back to the frontier as questions to the user. What remains goes into the briefing's agent's-view section, separate from the user's decisions; if the answer is "good enough", leave that section out.
 
 You co-wrote the briefing and know context it does not carry, so your answer is biased. For a large undertaking, offer via AskUserQuestion a fresh sub-agent that reads only the written briefing file and answers the same question; add its answer to the same section, marked as its own.
 
@@ -133,7 +135,7 @@ Status: umsetzungsreif | Phase-Handoff (<Mode> → <Nächstes Register>)
 
 ## Schlussfolgerungen
 
-1. <conclusion, pointing to artifacts by path/id>
+1. <conclusion, pointing to artifacts by path/id> [geprüft: <Quelle>] | [Subagent: <wer>] | [Annahme] | [Entscheidung]
 
 ## Offene Punkte
 
@@ -149,15 +151,16 @@ Status: umsetzungsreif | Phase-Handoff (<Mode> → <Nächstes Register>)
 - Phase-Handoff: Neue Session im Register <next>, mit diesem Handoff, dann `/briefing-interviewer:brief-me`.
 ```
 
-English headings: Charter, Terminology, Mode (this session), Next register, Conclusions, Open points, Agent's view, Start with; Status `implementation-ready` | `phase handoff (<Mode> → <Next register>)`, e.g. `phase handoff (Exploring → Brainstorming)`. Format line: "Format: carry-only-conclusions (practice 3). Charter, conclusions, open points, no history." Start with: "New session with this briefing, then `/dev-team:chunk-plan`." | "New session in register <next>, with this handoff, then `/briefing-interviewer:brief-me`."
+English headings: Charter, Terminology, Mode (this session), Next register, Conclusions, Open points, Agent's view, Start with; Status `implementation-ready` | `phase handoff (<Mode> → <Next register>)`, e.g. `phase handoff (Exploring → Brainstorming)`. Format line: "Format: carry-only-conclusions (practice 3). Charter, conclusions, open points, no history." Start with: "New session with this briefing, then `/dev-team:chunk-plan`." | "New session in register <next>, with this handoff, then `/briefing-interviewer:brief-me`." Provenance marks: `[checked: <source>]` | `[sub-agent: <who>]` | `[assumption]` | `[decision]`.
 
+- **Provenance marks:** each conclusion carries exactly one mark inline, saying what it rests on: checked against a source, reported by a sub-agent, an assumption (model knowledge or a user statement, unchecked), or a decision of the user. No blanket notes in the header instead.
 - Language: that of the target area's existing `docs/handoff-*.md`, else of its CLAUDE.md; if still unclear, ask in the charter.
 - **No history:** no Q&A transcript, no "first we discussed".
 - "Start with" names exactly one line (only the matching one, without the label), chosen by the gate: implementation-ready names `/dev-team:chunk-plan` in a new session with this briefing (the briefing file, conclusions only, is the hard boundary); otherwise the next register and `/briefing-interviewer:brief-me`.
 
 ### Glossary (optional)
 
-When terms were clarified in the charter or later, offer via AskUserQuestion to write them into `<target area>/docs/reference/glossary.md`. Create the file only with consent. Table `| Term | Means | Not to be confused with |`; overwrite a term's row in place; no implementation details.
+When terms were clarified in the charter or later, offer via AskUserQuestion to write them into `<target area>/docs/reference/glossary.md` (not on the abort path). Create the file only with consent. Table `| Term | Means | Not to be confused with |`; overwrite a term's row in place; no implementation details.
 
 ### Record candidates (optional)
 
