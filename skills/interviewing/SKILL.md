@@ -67,7 +67,7 @@ Ask every question through the AskUserQuestion tool (a deliberate deviation from
 
 Per register (the charter's Mode):
 
-- **Deciding:** the first option is your recommendation; its label ends with "(Recommended)".
+- **Deciding:** the first option is your recommendation; its label ends with "(Recommended)". Before you recommend an option that presupposes a fact about the environment (a structure in the code, an existing file, preset or feature), check that fact first; an unchecked recommendation is a guess the user has to catch.
 - **Exploring:** understand, change nothing. Options are neutral angles or hypotheses. Do not evaluate or recommend: no "(Recommended)", no ranking; evaluating belongs to Deciding.
 - **Brainstorming:** ask for options and collect them; do not evaluate. No "(Recommended)". Options may be of the kind "Add another option" / "Enough for now".
 - **Implementing:** the interview only confirms the charter and the briefing.
@@ -145,15 +145,15 @@ Status: umsetzungsreif | Phase-Handoff (<Mode> → <Nächstes Register>)
 ## Start with
 
 - umsetzungsreif: Neue Session mit diesem Briefing, dann `/dev-team:chunk-plan`.
-- Phase-Handoff: Neue Session im Register <next>, mit diesem Handoff, dann `/briefing-interviewer:brief-me`.
+- Phase-Handoff: Neue Session im Register <next>, mit diesem Handoff, dann `/briefing-interviewer:brief-me` (als Agent: Skill `briefing-interviewer:interviewing`).
 ```
 
-English headings: Charter, Terminology, Mode (this session), Next register, Conclusions, Open points, Start with (the Fabrica handoff lint accepts these and the German ones); Status `implementation-ready` | `phase handoff (<Mode> → <Next register>)`, e.g. `phase handoff (Exploring → Brainstorming)`. Format line: "Format: carry-only-conclusions (practice 3). Charter, conclusions, open points, no history." Start with: "New session with this briefing, then `/dev-team:chunk-plan`." | "New session in register <next>, with this handoff, then `/briefing-interviewer:brief-me`." Provenance marks: `[checked: <source>]` | `[sub-agent: <who>]` | `[assumption]` | `[decision]`.
+English headings: Charter, Terminology, Mode (this session), Next register, Conclusions, Open points, Start with (the Fabrica handoff lint accepts these and the German ones); Status `implementation-ready` | `phase handoff (<Mode> → <Next register>)`, e.g. `phase handoff (Exploring → Brainstorming)`. Format line: "Format: carry-only-conclusions (practice 3). Charter, conclusions, open points, no history." Start with: "New session with this briefing, then `/dev-team:chunk-plan`." | "New session in register <next>, with this handoff, then `/briefing-interviewer:brief-me` (as an agent: skill `briefing-interviewer:interviewing`)." Provenance marks: `[checked: <source>]` | `[sub-agent: <who>]` | `[assumption]` | `[decision]`.
 
 - **Provenance marks:** each conclusion carries exactly one mark inline, saying what it rests on: checked against a source, reported by a sub-agent, an assumption (model knowledge or a user statement, unchecked), or a decision of the user. No blanket notes in the header instead.
 - Language: that of the target area's existing `docs/handoff-*.md`, else of its CLAUDE.md; if still unclear, ask in the charter.
 - **No history:** no Q&A transcript, no "first we discussed".
-- "Start with" names exactly one line (only the matching one, without the label), chosen by the gate: implementation-ready names `/dev-team:chunk-plan` in a new session with this briefing (the briefing file, conclusions only, is the hard boundary); otherwise the next register and `/briefing-interviewer:brief-me`.
+- "Start with" names exactly one line (only the matching one, without the label), chosen by the gate: implementation-ready names `/dev-team:chunk-plan` in a new session with this briefing (the briefing file, conclusions only, is the hard boundary); otherwise the next register and `/briefing-interviewer:brief-me`, with the core skill `briefing-interviewer:interviewing` for an agent (`brief-me` is user-invocable only, so an agent does not see it).
 
 ### Glossary (optional)
 
