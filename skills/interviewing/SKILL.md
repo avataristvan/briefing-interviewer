@@ -108,9 +108,9 @@ Normally a Deciding session reaches this; an Implementing session that only conf
 
 ### Receiver check
 
-Before the closing question (b), and not on the abort path, ask yourself as the receiver: "If I started tomorrow in a fresh session with only this briefing: where would I have to guess? 'Good enough as is' is a valid answer." Gaps that need a decision go back to the frontier as questions to the user. What remains goes into the briefing's agent's-view section, separate from the user's decisions; if the answer is "good enough", leave that section out.
+Before the closing question (b), and not on the abort path, ask yourself as the receiver: "If I started tomorrow in a fresh session with only this briefing: where would I have to guess? 'Good enough as is' is a valid answer." Gaps that need a decision go back to the frontier as questions to the user. What remains goes under Open points as items marked `[Sicht des Agenten]` (English: `[Agent's view]`), separate from the user's decisions; if the answer is "good enough", add none.
 
-You co-wrote the briefing and know context it does not carry, so your answer is biased. For a large undertaking, offer via AskUserQuestion a fresh sub-agent that reads only the written briefing file and answers the same question; add its answer to the same section, marked as its own.
+You co-wrote the briefing and know context it does not carry, so your answer is biased. For a large undertaking, offer via AskUserQuestion a fresh sub-agent that reads only the written briefing file and answers the same question; add its answers the same way, each marked `[Sicht des Agenten: Subagent]` (English: `[Agent's view: sub-agent]`).
 
 ### Briefing file
 
@@ -139,11 +139,8 @@ Status: umsetzungsreif | Phase-Handoff (<Mode> → <Nächstes Register>)
 
 ## Offene Punkte
 
-- <empty only if umsetzungsreif>
-
-## Sicht des Agenten
-
-- <where a fresh session would have to guess; section omitted if "good enough">
+- <empty only if umsetzungsreif, apart from [Sicht des Agenten] items>
+- [Sicht des Agenten] <where a fresh session would have to guess; none if "good enough">
 
 ## Start with
 
@@ -151,7 +148,7 @@ Status: umsetzungsreif | Phase-Handoff (<Mode> → <Nächstes Register>)
 - Phase-Handoff: Neue Session im Register <next>, mit diesem Handoff, dann `/briefing-interviewer:brief-me`.
 ```
 
-English headings: Charter, Terminology, Mode (this session), Next register, Conclusions, Open points, Agent's view, Start with; Status `implementation-ready` | `phase handoff (<Mode> → <Next register>)`, e.g. `phase handoff (Exploring → Brainstorming)`. Format line: "Format: carry-only-conclusions (practice 3). Charter, conclusions, open points, no history." Start with: "New session with this briefing, then `/dev-team:chunk-plan`." | "New session in register <next>, with this handoff, then `/briefing-interviewer:brief-me`." Provenance marks: `[checked: <source>]` | `[sub-agent: <who>]` | `[assumption]` | `[decision]`.
+English headings: Charter, Terminology, Mode (this session), Next register, Conclusions, Open points, Start with (the Fabrica handoff lint accepts these and the German ones); Status `implementation-ready` | `phase handoff (<Mode> → <Next register>)`, e.g. `phase handoff (Exploring → Brainstorming)`. Format line: "Format: carry-only-conclusions (practice 3). Charter, conclusions, open points, no history." Start with: "New session with this briefing, then `/dev-team:chunk-plan`." | "New session in register <next>, with this handoff, then `/briefing-interviewer:brief-me`." Provenance marks: `[checked: <source>]` | `[sub-agent: <who>]` | `[assumption]` | `[decision]`.
 
 - **Provenance marks:** each conclusion carries exactly one mark inline, saying what it rests on: checked against a source, reported by a sub-agent, an assumption (model knowledge or a user statement, unchecked), or a decision of the user. No blanket notes in the header instead.
 - Language: that of the target area's existing `docs/handoff-*.md`, else of its CLAUDE.md; if still unclear, ask in the charter.
